@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Downloader TikTok Tanpa Watermark - Tiklydown</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background-color: #121212;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    h1 {
+      margin-bottom: 30px;
+    }
+    input, button {
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      margin: 10px 5px;
+      width: 80%;
+      max-width: 500px;
+    }
+    button {
+      background-color: #1e90ff;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0c7cd5;
+    }
+    #result {
+      margin-top: 30px;
+    }
+    a.download-btn {
+      background-color: #28a745;
+      color: white;
+      padding: 12px 20px;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 15px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Downloader TikTok Tanpa Watermark</h1>
+
+  <input type="text" id="videoUrl" placeholder="Tempel URL video TikTok di sini..." />
+  <br>
+  <button onclick="downloadFromTiklydown()">Download</button>
+
+  <div id="result"></div>
+
+  <script>
+    async function downloadFromTiklydown() {
+      const urlInput = document.getElementById('videoUrl').value.trim();
+      const resultDiv = document.getElementById('result');
+
+      if (!urlInput) {
+        resultDiv.innerHTML = '<p>Masukkan URL video TikTok terlebih dahulu.</p>';
+        return;
+      }
+
+      resultDiv.innerHTML = '<p>Mengambil video...</p>';
+
+      const apiUrl = `https://api.tiklydown.eu.org/api/download?url=${encodeURIComponent(urlInput)}`;
+
+      try {
+        const response = await fetch(apiUrl);
+        const data = await response.json();
+
+        if (!data.status || !data.result || !data.result.nowm) {
+          resultDiv.innerHTML = '<p>Gagal mendapatkan video. Pastikan URL benar.</p>';
+          return;
+        }
+
+        const videoUrl = data.result.nowm;
+
+        resultDiv.innerHTML = `
+          <p>Video tanpa watermark berhasil didapatkan!</p>
+          <a href="${videoUrl}" class="download-btn" target="_blank" download>Download Sekarang</a>
+        `;
+      } catch (error) {
+        console.error(error);
+        resultDiv.innerHTML = '<p>Terjadi kesalahan saat mengakses API Tiklydown.</p>';
+      }
+    }
+  </script>
+</body>
+</html>
